@@ -1,6 +1,6 @@
-# Offset RP — Lens AI Extractor **v5.8.4**
+# Offset RP — Lens AI Extractor **v5.8.5**
 
-> **v5.8.4:** corrige as munições das shotguns. `Combat Shotgun: 22 munições` e `Combat Shotgun: 26 munições` passam a ser enviadas como `Balas Alto Calibre - 22` / `- 26` (48 balas alto calibre = 12 000 €), em vez de `Combat Shotgun - 22` (que o site não reconhecia). Inclui o URL da calculadora atualizado (`offsetsnikerrp.vercel.app`).
+> **v5.8.5:** corrige as shotguns em conjunto com o site. `Combat Shotgun: 22 munições` e `Combat Shotgun: 26 munições` são enviadas como `Combat Shotgun - 22` / `- 26` e o site conta cada uma como **Arma Alto Calibre** + as munições como **Balas Alto Calibre** (48 balas = 12 000 €). Inclui o URL da calculadora atualizado (`offsetsnikerrp.vercel.app`).
 
 > **v5.8.0:** armas com **0 munições** deixam de ser descartadas. O parser agora envia `Nome - 0 munições` e o site conta cada uma como **1 arma**, sem somar munição (não dispara a coima de Posse de Munição). Ex.: `SNS Pistol MK2: 0 munições` ×3 e `Combat PDW: 0 munições` passam a entrar no cálculo.
 
