@@ -1,5 +1,6 @@
 /* ============================================================================
- * popup.js — v5.5.0
+ * popup.js — v5.8.1
+ * v5.8.1: URL da calculadora atualizado para offsetsnikerrp.vercel.app.
  * v5.5.0: Query estruturada atualizada (todas as pilhas, quantidades em
  *         milhões) + migração automática da query antiga.
  * ==========================================================================*/
@@ -22,7 +23,7 @@ const DEFAULT_QUERY = `Analisa a imagem deste inventário e extrai TODOS os iten
 6. Ignora etiquetas de interface (ex: "Loot Table Config", "Better Loot", "Config"), números de nível por cima dos itens e texto cortado com "...". Não traduzas os nomes.
 
 Responde apenas com a lista formatada.`;
-const SITE_URL = "https://offsetrp-calculadora.vercel.app";
+const SITE_URL = "https://offsetsnikerrp.vercel.app";
 
 const $ = (id) => document.getElementById(id);
 const status = $("status");

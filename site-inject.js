@@ -16,7 +16,7 @@
   "use strict";
 
   var TAG = "[SiteInject]";
-  var VERSION = "5.8.0";
+  var VERSION = "5.8.4";
   var PICKUP_TTL = 10 * 60 * 1000;
   // Última entrega, para não preencher/clicar duas vezes com o mesmo texto.
   var lastDelivery = { text: "", at: 0 };

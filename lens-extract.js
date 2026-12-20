@@ -1,6 +1,9 @@
 /* ============================================================================
- * lens-extract.js — v5.8.0
+ * lens-extract.js — v5.8.4
  * Base: v5.4.2 aprovada no AMO (multimodal + parser estruturado + acessórios).
+ * [FIX PK] Shotguns ("Combat Shotgun: 22 munições"): o número é munição de
+ *          alto calibre e passa a sair como "Balas Alto Calibre - 22" em vez
+ *          de "Combat Shotgun - 22" (que o site não reconhecia).
  * [FIX PK] Armas com "0 munições" deixam de ser descartadas: saem como
  *          "Nome - 0 munições" e o site conta 1 unidade sem somar munição.
  * [FIX PK] Escolhe o bloco com mais linhas de inventário (":", munições,
@@ -21,7 +24,7 @@
   "use strict";
 
   var TAG = "[LensExt]";
-  var VERSION = "5.8.0";
+  var VERSION = "5.8.4";
   var POLL_MS = 800;
   var MAX_POLLS = 100;
   var PENDING_TTL = 15 * 60 * 1000;
@@ -365,7 +368,14 @@ Responde apenas com a lista formatada.`;
     // 1) Arma com munições: "Machine Pistol: 117 munições | 1 acessório"
     //    Com 0 munições devolve "Nome - 0 munições" (o site conta a arma).
     m = line.match(/^(.{2,90}?)[\s]*[:][\s]*(?:x)?(\d{1,15})[\s]*muni[çc]/i);
-    if (m) return fmt(m[1], m[2], true);
+    if (m) {
+      // [FIX PK] Shotguns/espingardas: o número é munição de alto calibre
+      // (ex.: "Combat Shotgun: 22 munições" -> "Balas Alto Calibre - 22").
+      if (/shotgun|cartucho|espingarda|12\s*gauge/i.test(m[1]) && parseInt(m[2], 10) > 0) {
+        return fmt("Balas Alto Calibre", m[2]);
+      }
+      return fmt(m[1], m[2], true);
+    }
 
     // 2) "12x Nome" / "x12 Nome"
     m = line.match(/^x?\s*(\d{1,15})\s*x\s*[:.\-–—]?\s*(.{2,90})$/i);

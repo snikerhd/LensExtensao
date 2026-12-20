@@ -1,5 +1,6 @@
 /* ============================================================================
- * background.js — v5.8.0
+ * background.js — v5.8.1
+ * v5.8.1: URL da calculadora atualizado para offsetsnikerrp.vercel.app.
  * Base: v5.4.2 aprovada no AMO (envia o texto imediatamente, com retry).
  * v5.8.0: armas com "0 munições" passam a ser enviadas.
  * v5.7.0: parser (lens-extract.js) prefere o bloco de inventário e filtra
@@ -10,7 +11,7 @@
  *         pilhas sem juntar/somar/deduplicar e a manter quantidades em milhões.
  * ==========================================================================*/
 
-const SITE_URL = "https://offsetrp-calculadora.vercel.app";
+const SITE_URL = "https://offsetsnikerrp.vercel.app";
 const OLD_DEFAULT_QUERY = `Analisa a imagem deste inventário e extrai todos os itens num formato de lista simples ("Nome: Quantidade"), seguindo rigorosamente estas regras de formatação:
 
 1. Itens normais: Mostra o nome do item e a quantidade (ex: "Bifana: x3").
